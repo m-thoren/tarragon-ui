@@ -193,12 +193,6 @@ export const sections: Array<Sections> = [
 		name: 'Overlays',
 		pages: [
 			{
-				name: 'Cookie Banner',
-				href: buildUrl('/cookie-banner'),
-				description:
-					'Allow users to accept or reject cookies which are not essential to making your service work.',
-			},
-			{
 				name: 'Dialog',
 				href: buildUrl('/dialog'),
 				description:
