@@ -1,5 +1,5 @@
-import { defineConfig } from 'vite'
 import { resolve } from 'path'
+import { defineConfig } from 'vite'
 
 export default defineConfig({
 	resolve: {
@@ -17,7 +17,7 @@ export default defineConfig({
 			formats: ['es'],
 			fileName: () => 'tarragon-ui.js',
 		},
-		rollupOptions: {
+		rolldownOptions: {
 			// Externalize deps that shouldn't be bundled with your library
 			external: [], // Add any external dependencies here, e.g., ['react', 'vue']
 			output: {

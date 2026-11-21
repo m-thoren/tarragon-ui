@@ -1,7 +1,9 @@
 ---
 import { MenuIcon, XIcon } from '@lucide/astro'
-import NavigationAccordion from './NavigationAccordion.astro'
+
 import type { Page } from '@/scripts/constants'
+
+import NavigationAccordion from './NavigationAccordion.astro'
 
 type Props = {
 	currentPage: Page | undefined
@@ -11,7 +13,9 @@ const { currentPage } = Astro.props
 ---
 
 <button class='ghost size-icon hide-above-desktop' commandfor='mobile-menu' command='show-modal'>
-	<tui-boop><MenuIcon aria-hidden='true' class='boop-bounce-up' /></tui-boop>
+	<tui-boop>
+		<MenuIcon aria-hidden='true' class='boop-bounce-up' />
+	</tui-boop>
 	<span class='visually-hidden'>Open navigation</span>
 </button>
 

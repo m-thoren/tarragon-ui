@@ -1,5 +1,6 @@
 ---
 import { TriangleAlertIcon, XIcon } from '@lucide/astro'
+
 import CodeExample from '@/components/CodeExample.astro'
 import ComponentLayout from '@/layouts/ComponentLayout.astro'
 ---
@@ -8,7 +9,9 @@ import ComponentLayout from '@/layouts/ComponentLayout.astro'
 	<h2>Standard dialog</h2>
 	<CodeExample>
 		<div data-testid='default-dialog'>
-			<button commandfor='dialog-default' command='show-modal'>Open dialog</button>
+			<button commandfor='dialog-default' command='show-modal'>
+				Open dialog
+			</button>
 			<dialog id='dialog-default'>
 				<div class='split'>
 					<h2>Hello!</h2>
@@ -70,7 +73,9 @@ import ComponentLayout from '@/layouts/ComponentLayout.astro'
 					<p class='py-4'>Press ESC key or click the button below to close</p>
 				</div>
 				<div class='action-footer'>
-					<button class='outline' commandfor='dialog-full' command='close'>Close</button>
+					<button class='outline' commandfor='dialog-full' command='close'>
+						Close
+					</button>
 					<button>Save</button>
 				</div>
 			</dialog>

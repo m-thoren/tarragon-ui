@@ -1,5 +1,6 @@
-import { LOG_TYPES, MsgColor, poshLog } from '../utils/logger'
 import { execSync } from 'child_process'
+
+import { LOG_TYPES, MsgColor, poshLog } from '../utils/logger'
 
 try {
 	poshLog('👾 Starting some pre-commit stuffs 👇', MsgColor.BrightMagenta)

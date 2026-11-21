@@ -1,6 +1,7 @@
 ---
-import ComponentLayout from '@/layouts/ComponentLayout.astro'
 import { SearchIcon } from '@lucide/astro'
+
+import ComponentLayout from '@/layouts/ComponentLayout.astro'
 import { sections } from '@/scripts/constants'
 ---
 
@@ -8,7 +9,9 @@ import { sections } from '@/scripts/constants'
 	<search-filter class='block'>
 		<form action='/search-filter' method='GET' role='search' class='join'>
 			<div>
-				<label class='visually-hidden' for='component-search'>Search for components</label>
+				<label class='visually-hidden' for='component-search'>
+					Search for components
+				</label>
 				<input
 					class='join-item'
 					type='search'
@@ -25,30 +28,28 @@ import { sections } from '@/scripts/constants'
 	</search-filter>
 
 	<div class='stack gap-4xl padding-block-start-2xl'>
-		{
-			sections.map((section) => (
-				<section class='stack' data-section>
-					<h2>{section.name}</h2>
-					<ul class='list-unstyled grid grid-cols-1 grid-tablet-cols-2 grid-desktop-cols-3 gap-3xl'>
-						{section.pages.map((page) => (
-							<li data-search-target>
-								<article class='card navigation-card h-full'>
-									<div class='card-content'>
-										<h3>
-											<a href={page.href} class='navigation-card-link'>
-												{page.name}
-											</a>
-										</h3>
-										<hr />
-										<p class='max-lines'>{page.description}</p>
-									</div>
-								</article>
-							</li>
-						))}
-					</ul>
-				</section>
-			))
-		}
+		{sections.map((section) => (
+			<section class='stack' data-section>
+				<h2>{section.name}</h2>
+				<ul class='list-unstyled grid grid-cols-1 grid-tablet-cols-2 grid-desktop-cols-3 gap-3xl'>
+					{section.pages.map((page) => (
+						<li data-search-target>
+							<article class='card navigation-card h-full'>
+								<div class='card-content'>
+									<h3>
+										<a href={page.href} class='navigation-card-link'>
+											{page.name}
+										</a>
+									</h3>
+									<hr />
+									<p class='max-lines'>{page.description}</p>
+								</div>
+							</article>
+						</li>
+					))}
+				</ul>
+			</section>
+		))}
 	</div>
 </ComponentLayout>
 

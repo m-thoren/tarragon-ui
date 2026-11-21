@@ -1,4 +1,5 @@
 import { Component, NativeEvent, fail, ok, tuiAttribute } from '@/utils/constants'
+
 import { ComponentBase } from '../component-base'
 
 class TUISelectAll extends ComponentBase {

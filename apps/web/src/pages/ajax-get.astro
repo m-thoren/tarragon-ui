@@ -6,11 +6,10 @@ import { buildUrl } from '@/scripts/constants'
 
 <ComponentLayout name='Ajax Get'>
 	<p>
-		Use <code>tui-ajax-get</code> for read-only requests driven by a form. It sends non-empty string
-		fields as GET query parameters, then publishes the returned HTML to the query cache. A <code
-		>
-			tui-ajax-render
-		</code> element with the same query key updates when the response arrives.
+		Use<code>tui-ajax-get</code>for read-only requests driven by a form. It sends non-empty
+		string fields as GET query parameters, then publishes the returned HTML to the query cache.
+		A<code>tui-ajax-render</code>element with the same query key updates when the response
+		arrives.
 	</p>
 	<h2>Submit to search</h2>
 	<p>
@@ -44,11 +43,14 @@ import { buildUrl } from '@/scripts/constants'
 		</tui-ajax-render>
 	</CodeExample>
 	<p>
-		Include response-specific status text in the returned HTML. A <code>template</code> keeps the
-		announcement separate from result markup; the component copies its contents into the live region.
+		Include response-specific status text in the returned HTML. A<code>template</code>keeps the
+		announcement separate from result markup; the component copies its contents into the live
+		region.
 	</p>
 	<CodeExample onlyCode>
-		<template data-tui-announce><p>12 messages found.</p></template>
+		<template data-tui-announce>
+			<p>12 messages found.</p>
+		</template>
 		<section id='ajax-render-example'>
 			<h2>Search results</h2>
 			<p>...</p>
@@ -57,9 +59,9 @@ import { buildUrl } from '@/scripts/constants'
 
 	<h2>Fetch as controls change</h2>
 	<p>
-		Set <code>data-tui-trigger='change'</code> to submit on input and change events. Debouncing coalesces
-		quick edits, and a newer request aborts the previous one. Use this for filters where immediate
-		updates are helpful; keep the submit trigger for longer forms.
+		Set<code>data-tui-trigger='change'</code>to submit on input and change events. Debouncing
+		coalesces quick edits, and a newer request aborts the previous one. Use this for filters
+		where immediate updates are helpful; keep the submit trigger for longer forms.
 	</p>
 	<CodeExample>
 		<tui-ajax-get
@@ -111,10 +113,14 @@ import { buildUrl } from '@/scripts/constants'
 
 	<h2>Options</h2>
 	<ul>
-		<li><code>data-tui-query-key</code>: cache key shared with matching HTML views.</li>
-		<li><code>data-tui-announce-id</code>: required ID of the live status element.</li>
 		<li>
-			<code>data-tui-trigger</code>: <code>submit</code> (default) or <code>change</code>.
+			<code>data-tui-query-key</code>: cache key shared with matching HTML views.
+		</li>
+		<li>
+			<code>data-tui-announce-id</code>: required ID of the live status element.
+		</li>
+		<li>
+			<code>data-tui-trigger</code>:<code>submit</code>(default) or<code>change</code>.
 		</li>
 		<li>
 			<code>data-tui-debounce</code>: delay in milliseconds for change-triggered requests.
@@ -123,7 +129,7 @@ import { buildUrl } from '@/scripts/constants'
 			<code>data-tui-update-url='true'</code>: replace the current query string after success.
 		</li>
 		<li>
-			<code>data-tui-message-submitting</code>, <code>data-tui-message-success</code>, and
+			<code>data-tui-message-submitting</code>,<code>data-tui-message-success</code>, and
 			<code>data-tui-message-error</code>: customize pending and fallback status text. Pending
 			text is shown after 500 ms; response-template text takes precedence.
 		</li>

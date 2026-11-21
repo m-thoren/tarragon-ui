@@ -16,8 +16,14 @@
 				data-tui-debounce="200"
 			>
 				<form action="/api/messages" method="GET">
-					<label>Search <input name="query" /></label>
-					<label><input type="checkbox" name="category" value="news" /> News</label>
+					<label>
+						Search
+						<input name="query" />
+					</label>
+					<label>
+						<input type="checkbox" name="category" value="news" />
+						News
+					</label>
 					<label>
 						Sort
 						<select name="sort">
@@ -32,7 +38,10 @@
 				data-tui-announce-id="ajax-get-status"
 			>
 				<form action="/api/messages" method="GET">
-					<label>Search <input name="query" /></label>
+					<label>
+						Search
+						<input name="query" />
+					</label>
 					<button type="submit">Fetch</button>
 				</form>
 			</tui-ajax-get>

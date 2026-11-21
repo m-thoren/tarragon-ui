@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "migrate-oxlint": {
+      "source": "oxc-project/oxc",
+      "commit": "44f34d2e5fcc0df0939a66cd913eb90e0692bdef",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/migrate-oxlint/SKILL.md",
+      "computedHash": "a80950bd59f0c4370731be1a87c9d44863aba61f3f58175b2ba0b4dcf0c669ee"
+    }
+  }
+}

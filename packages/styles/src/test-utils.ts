@@ -3,14 +3,14 @@ import test, { expect, Page } from '@playwright/test'
 export function snapshotTest(
 	componentName: string,
 	file = 'default',
-	setupAction?: (page: Page) => void,
+	setupAction?: (page: Page) => Promise<void>,
 ) {
 	const testPath = `src/components/${componentName}/tests`
 
 	test.describe(`${componentName}${file !== 'default' ? ` - ${file}` : ''}`, () => {
 		test.beforeEach(async ({ page }) => {
 			await page.goto(`${testPath}/${file}.html`)
-			if (typeof setupAction === 'function') setupAction(page)
+			if (typeof setupAction === 'function') await setupAction(page)
 		})
 
 		test('should match screenshot - dark', async ({ page }) => {

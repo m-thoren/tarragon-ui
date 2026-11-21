@@ -1,8 +1,9 @@
 ---
 import { CalendarIcon, ShoppingBasketIcon } from '@lucide/astro'
+import { Image } from 'astro:assets'
+
 import CodeExample from '@/components/CodeExample.astro'
 import ComponentLayout from '@/layouts/ComponentLayout.astro'
-import { Image } from 'astro:assets'
 ---
 
 <ComponentLayout name='Card'>
@@ -26,7 +27,11 @@ import { Image } from 'astro:assets'
 							<span class='badge warning'>Warning</span>
 							<span class='badge danger'>Danger</span>
 						</div>
-						<h2><a href='#test' class='navigation-card-link'>Title</a></h2>
+						<h2>
+							<a href='#test' class='navigation-card-link'>
+								Title
+							</a>
+						</h2>
 					</div>
 					<p class='max-lines'>
 						Lorem ipsum dolor sit, amet consectetur adipisicing elit. Obcaecati, debitis
@@ -59,7 +64,11 @@ import { Image } from 'astro:assets'
 							<span class='badge warning'>Warning</span>
 							<span class='badge danger'>Danger</span>
 						</div>
-						<h2><a href='#test' class='navigation-card-link'>Title</a></h2>
+						<h2>
+							<a href='#test' class='navigation-card-link'>
+								Title
+							</a>
+						</h2>
 					</div>
 					<p class='max-lines'>
 						Lorem ipsum dolor sit, amet consectetur adipisicing elit. Obcaecati, debitis
@@ -92,7 +101,11 @@ import { Image } from 'astro:assets'
 							<span class='badge warning'>Warning</span>
 							<span class='badge danger'>Danger</span>
 						</div>
-						<h2><a href='#test' class='navigation-card-link'>Title</a></h2>
+						<h2>
+							<a href='#test' class='navigation-card-link'>
+								Title
+							</a>
+						</h2>
 					</div>
 					<p class='max-lines'>
 						Lorem ipsum dolor sit, amet consectetur adipisicing elit. Obcaecati, debitis
@@ -125,7 +138,11 @@ import { Image } from 'astro:assets'
 							<span class='badge warning'>Warning</span>
 							<span class='badge danger'>Danger</span>
 						</div>
-						<h2><a href='#test' class='navigation-card-link'>Title</a></h2>
+						<h2>
+							<a href='#test' class='navigation-card-link'>
+								Title
+							</a>
+						</h2>
 					</div>
 					<p class='max-lines'>
 						Lorem ipsum dolor sit, amet consectetur adipisicing elit. Obcaecati, debitis
@@ -135,7 +152,10 @@ import { Image } from 'astro:assets'
 				</div>
 			</div>
 			<div class='card-interactions'>
-				<button type='button'><ShoppingBasketIcon /> Add to basket</button>
+				<button type='button'>
+					<ShoppingBasketIcon />
+					Add to basket
+				</button>
 			</div>
 		</article>
 	</CodeExample>
@@ -147,8 +167,7 @@ import { Image } from 'astro:assets'
 				<div class='card-date-span'>
 					<CalendarIcon aria-hidden='true' />
 					<span class='card-date-span-text'>
-						<time datetime='2026-10-28'>28 okt</time>
-						-
+						<time datetime='2026-10-28'>28 okt</time>-
 						<time datetime='2026-11-14'>14 nov</time>
 					</span>
 				</div>
@@ -180,7 +199,11 @@ import { Image } from 'astro:assets'
 		<article class='card'>
 			<div class='card-container navigation-card'>
 				<div class='card-content'>
-					<h2><a href='#test' class='navigation-card-link'>Title</a></h2>
+					<h2>
+						<a href='#test' class='navigation-card-link'>
+							Title
+						</a>
+					</h2>
 					<hr />
 					<p class='max-lines'>
 						Lorem ipsum dolor sit, amet consectetur adipisicing elit. Obcaecati, debitis

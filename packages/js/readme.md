@@ -58,7 +58,7 @@ Required setup: a descendant `<form>` with an `action`, plus `data-tui-announce-
 | `data-tui-trigger`            | Yes                                   | `submit` (default) fetches on submit; `change` fetches on input/change.           |
 | `data-tui-debounce`           | Yes                                   | Debounce delay in milliseconds for `change` mode; default `300`.                  |
 | `data-tui-update-url`         | Yes                                   | Set to `true` to replace the current URL's query string after a successful fetch. |
-| `data-tui-message-submitting` | Yes                                   | Pending announcement after 500 ms; default `Fetching...`.                          |
+| `data-tui-message-submitting` | Yes                                   | Pending announcement after 500 ms; default `Fetching...`.                         |
 | `data-tui-message-success`    | Yes                                   | Default success announcement; default `Data fetched successfully`.                |
 | `data-tui-message-error`      | Yes                                   | Error announcement; default `An error occurred`.                                  |
 
@@ -133,7 +133,7 @@ Example `422` response for that form:
 | `data-tui-query-key`          | Yes      | Cache key to update for HTML responses or invalidate after success.    |
 | `data-tui-keep-fields`        | Yes      | Presence keeps form fields from resetting after a successful response. |
 | `data-tui-action-on-success`  | Yes      | `remove-form` removes the custom element after success.                |
-| `data-tui-message-submitting` | Yes      | Pending announcement after 500 ms; default `Submitting...`.             |
+| `data-tui-message-submitting` | Yes      | Pending announcement after 500 ms; default `Submitting...`.            |
 | `data-tui-message-success`    | Yes      | Default success announcement; default `Data submitted successfully`.   |
 | `data-tui-message-error`      | Yes      | Error announcement; default `An error occurred`.                       |
 
@@ -157,8 +157,8 @@ Required attributes: a non-empty `id`, `data-tui-url`, and `data-tui-query-key`.
 | Attribute                | Optional | Behavior                                                                                                                                                                             |
 | ------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `id`                     | No       | Selects the matching element from returned HTML.                                                                                                                                     |
-| `data-tui-query-key`     | No       | Query-cache key and request URL. Keep it consistent with related Ajax Get/Form components.                                                                                         |
-| `data-tui-url`           | Yes       | Required when using a load strategy other than 'server-side'.                                                                                                                               |
+| `data-tui-query-key`     | No       | Query-cache key and request URL. Keep it consistent with related Ajax Get/Form components.                                                                                           |
+| `data-tui-url`           | Yes      | Required when using a load strategy other than 'server-side'.                                                                                                                        |
 | `data-tui-load-strategy` | Yes      | `initial` fetches immediately; `lazy` fetches near viewport; `defer` fetches at `DOMContentLoaded`; `server-side` waits for cache data. With no value, it also waits for cache data. |
 
 Package-added styling hooks: the component gets `data-tui-state="ready"`. After rendering new content, it emits the bubbling `tui:ajax-render:render` event.

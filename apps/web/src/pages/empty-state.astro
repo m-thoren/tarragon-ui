@@ -1,7 +1,8 @@
 ---
+import { ShoppingCartIcon } from '@lucide/astro'
+
 import CodeExample from '@/components/CodeExample.astro'
 import ComponentLayout from '@/layouts/ComponentLayout.astro'
-import { ShoppingCartIcon } from '@lucide/astro'
 ---
 
 <ComponentLayout name='Empty State'>
@@ -20,7 +21,9 @@ import { ShoppingCartIcon } from '@lucide/astro'
 			<ShoppingCartIcon aria-hidden='true' />
 			<h3>Your cart is empty</h3>
 			<p>Explore our products and add items to your cart</p>
-			<a href='#test' class='btn'>Browse products</a>
+			<a href='#test' class='btn'>
+				Browse products
+			</a>
 		</div>
 	</CodeExample>
 </ComponentLayout>

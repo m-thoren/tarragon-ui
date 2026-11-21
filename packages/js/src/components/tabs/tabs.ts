@@ -1,4 +1,5 @@
 import { Component, NativeEvent, fail, focusableElementsSelector, ok } from '@/utils/constants'
+
 import { ComponentBase } from '../component-base'
 
 class TUITabs extends ComponentBase {

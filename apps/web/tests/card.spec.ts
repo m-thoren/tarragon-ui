@@ -1,5 +1,6 @@
-import { buildUrl, testPageAccessibility } from './utils'
 import { test } from '@playwright/test'
+
+import { buildUrl, testPageAccessibility } from './utils'
 
 test.describe('Card', () => {
 	test.beforeEach(async ({ page }) => {

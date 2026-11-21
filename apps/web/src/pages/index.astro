@@ -1,8 +1,10 @@
 ---
-import { buildUrl, siteDescription, siteTitle } from '@/scripts/constants'
 import { ArrowRightIcon } from '@lucide/astro'
-import BrandIcon from '../assets/brand-icon.svg'
+
 import RootLayout from '@/layouts/RootLayout.astro'
+import { buildUrl, siteDescription, siteTitle } from '@/scripts/constants'
+
+import BrandIcon from '../assets/brand-icon.svg'
 ---
 
 <RootLayout currentPage={undefined}>
@@ -12,7 +14,9 @@ import RootLayout from '@/layouts/RootLayout.astro'
 		<p class='text-center'>{siteDescription}</p>
 		<a href={buildUrl('/installation')} class='btn'>
 			Get started
-			<tui-boop><ArrowRightIcon aria-hidden='true' class='boop-bounce-right' /></tui-boop>
+			<tui-boop>
+				<ArrowRightIcon aria-hidden='true' class='boop-bounce-right' />
+			</tui-boop>
 		</a>
 	</main>
 </RootLayout>

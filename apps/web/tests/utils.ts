@@ -1,5 +1,5 @@
-import { type Page, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { type Page, expect } from '@playwright/test'
 
 const BASE_URL = 'tarragon-ui'
 export const buildUrl = (path: string) => `${BASE_URL}${path}`

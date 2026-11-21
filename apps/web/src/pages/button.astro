@@ -1,5 +1,6 @@
 ---
 import { SaveIcon, TrashIcon } from '@lucide/astro'
+
 import CodeExample from '@/components/CodeExample.astro'
 import ComponentLayout from '@/layouts/ComponentLayout.astro'
 ---
@@ -12,10 +13,12 @@ import ComponentLayout from '@/layouts/ComponentLayout.astro'
 			<button class='accent'>Accent</button>
 			<button class='danger'>Danger</button>
 			<button class='size-icon'>
-				<SaveIcon aria-hidden='true' /><span class='visually-hidden'>Icon button</span>
+				<SaveIcon aria-hidden='true' />
+				<span class='visually-hidden'>Icon button</span>
 			</button>
 			<button class='size-icon danger'>
-				<TrashIcon aria-hidden='true' /><span class='visually-hidden'>Icon button</span>
+				<TrashIcon aria-hidden='true' />
+				<span class='visually-hidden'>Icon button</span>
 			</button>
 		</div>
 	</CodeExample>
@@ -27,10 +30,12 @@ import ComponentLayout from '@/layouts/ComponentLayout.astro'
 			<button class='outline accent'>Accent</button>
 			<button class='outline danger'>Danger</button>
 			<button class='size-icon outline success'>
-				<SaveIcon aria-hidden='true' /><span class='visually-hidden'>Icon button</span>
+				<SaveIcon aria-hidden='true' />
+				<span class='visually-hidden'>Icon button</span>
 			</button>
 			<button class='size-icon outline danger'>
-				<TrashIcon aria-hidden='true' /><span class='visually-hidden'>Icon button</span>
+				<TrashIcon aria-hidden='true' />
+				<span class='visually-hidden'>Icon button</span>
 			</button>
 		</div>
 	</CodeExample>
@@ -41,19 +46,27 @@ import ComponentLayout from '@/layouts/ComponentLayout.astro'
 			<button class='ghost accent'>Accent</button>
 			<button class='ghost danger'>Danger</button>
 			<button class='size-icon ghost success'>
-				<SaveIcon aria-hidden='true' /><span class='visually-hidden'>Icon button</span>
+				<SaveIcon aria-hidden='true' />
+				<span class='visually-hidden'>Icon button</span>
 			</button>
 			<button class='size-icon ghost danger'>
-				<TrashIcon aria-hidden='true' /><span class='visually-hidden'>Icon button</span>
+				<TrashIcon aria-hidden='true' />
+				<span class='visually-hidden'>Icon button</span>
 			</button>
 		</div>
 	</CodeExample>
 	<h2>Link</h2>
 	<CodeExample>
 		<div class='cluster' data-testid='button-variants-link'>
-			<a href='#test' class='btn'>Link</a>
-			<a href='#test' class='btn outline'>Link</a>
-			<a href='#test' class='btn ghost'>Link</a>
+			<a href='#test' class='btn'>
+				Link
+			</a>
+			<a href='#test' class='btn outline'>
+				Link
+			</a>
+			<a href='#test' class='btn ghost'>
+				Link
+			</a>
 		</div>
 	</CodeExample>
 </ComponentLayout>

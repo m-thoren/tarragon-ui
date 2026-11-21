@@ -85,22 +85,20 @@ const total = list.reduce((previousValue, row) => previousValue + row.total, 0)
 					</tr>
 				</thead>
 				<tbody>
-					{
-						list.map((row) => (
-							<tr>
-								<td>{row.id}</td>
-								<td>{row.status}</td>
-								<td class='text-center'>
-									{row.status === 'Unpaid' && <button>Pay</button>}
-									{row.status === 'Pending' && (
-										<button class='outline danger'>Cancel</button>
-									)}
-								</td>
-								<td>{row.method}</td>
-								<td class='text-right'>${row.total}</td>
-							</tr>
-						))
-					}
+					{list.map((row) => (
+						<tr>
+							<td>{row.id}</td>
+							<td>{row.status}</td>
+							<td class='text-center'>
+								{row.status === 'Unpaid' && <button>Pay</button>}
+								{row.status === 'Pending' && (
+									<button class='outline danger'>Cancel</button>
+								)}
+							</td>
+							<td>{row.method}</td>
+							<td class='text-right'>${row.total}</td>
+						</tr>
+					))}
 				</tbody>
 				<tfoot>
 					<tr>

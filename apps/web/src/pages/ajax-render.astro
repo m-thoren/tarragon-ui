@@ -6,10 +6,10 @@ import { buildUrl } from '@/scripts/constants'
 
 <ComponentLayout name='Ajax Render'>
 	<p>
-		<code>tui-ajax-render</code> renders an HTML response from the shared query cache. Use a stable
-		query key to connect it to an <code>ajax-get</code> search or an <code>ajax-post</code>
-		submission. Those explicit user actions take precedence over this component's initial fetch; the
-		URL here is for loading HTML when no newer cached result exists.
+		<code>tui-ajax-render</code>renders an HTML response from the shared query cache. Use a
+		stable query key to connect it to an<code>ajax-get</code>search or an<code>ajax-post</code>
+		submission. Those explicit user actions take precedence over this component's initial fetch;
+		the URL here is for loading HTML when no newer cached result exists.
 	</p>
 	<h2>Lazy results with shared controls</h2>
 	<p>
@@ -43,9 +43,15 @@ import { buildUrl } from '@/scripts/constants'
 
 	<h2>Choose a load strategy</h2>
 	<ul>
-		<li><code>initial</code>: fetch as soon as the component initializes.</li>
-		<li><code>lazy</code>: fetch when the component approaches the viewport.</li>
-		<li><code>defer</code>: wait until <code>DOMContentLoaded</code>.</li>
+		<li>
+			<code>initial</code>: fetch as soon as the component initializes.
+		</li>
+		<li>
+			<code>lazy</code>: fetch when the component approaches the viewport.
+		</li>
+		<li>
+			<code>defer</code>: wait until<code>DOMContentLoaded</code>.
+		</li>
 		<li>
 			<code>server-side</code>: do not fetch; use server-rendered markup and cache updates.
 		</li>
@@ -59,7 +65,8 @@ import { buildUrl } from '@/scripts/constants'
 	<h2>Share results with a form</h2>
 	<p>
 		Mutations can use the same key. A successful form response replaces the cached HTML
-		immediately, while the <code>ajax-render</code> URL remains a fallback for its initial lazy load.
+		immediately, while the<code>ajax-render</code>URL remains a fallback for its initial lazy
+		load.
 	</p>
 	<CodeExample>
 		<tui-ajax-post

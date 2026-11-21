@@ -1,5 +1,6 @@
+import { expect, test } from '@playwright/test'
+
 import { buildUrl, testPageAccessibility } from './utils'
-import test, { expect } from '@playwright/test'
 
 test.describe('Select All', () => {
 	test.beforeEach(async ({ page }) => {

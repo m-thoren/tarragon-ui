@@ -1,7 +1,8 @@
 import { Component, NativeEvent, fail, ok, tuiAttribute } from '@/utils/constants'
-import { QueryResult, queryCache } from '@/utils/query-cache'
-import { ComponentBase } from '../component-base'
 import { fetchClient } from '@/utils/fetch'
+import { QueryResult, queryCache } from '@/utils/query-cache'
+
+import { ComponentBase } from '../component-base'
 
 class TUIAjaxHtml extends ComponentBase {
 	static readonly componentName = Component.AjaxHtml.Name

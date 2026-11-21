@@ -1,13 +1,14 @@
 ---
 import { Code } from 'astro:components'
+
 import ComponentLayout from '@/layouts/ComponentLayout.astro'
 import { siteTitle } from '@/scripts/constants'
 ---
 
 <ComponentLayout name='Light and Dark Mode'>
 	<p>
-		{siteTitle} uses dark mode as default, but users can switch to light mode using the
-		<code>.light</code> class
+		{siteTitle}uses dark mode as default, but users can switch to light mode using the
+		<code>.light</code>class
 	</p>
 
 	<p>
@@ -86,9 +87,9 @@ import { siteTitle } from '@/scripts/constants'
 	<p>
 		You want to make sure that the script runs before the user sees the page to prevent a flash
 		of unstyled content (FOUC) where the page briefly appears in the wrong theme before
-		switching to the correct one. To achieve this, you can place the script in the <code>
-			&lt;head&gt;
-		</code> of your HTML document or use a small inline script that runs immediately.
+		switching to the correct one. To achieve this, you can place the script in the
+		<code>&lt;head&gt;</code>of your HTML document or use a small inline script that runs
+		immediately.
 	</p>
 
 	<h2>Why not include a theme switch?</h2>

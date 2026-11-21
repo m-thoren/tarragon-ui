@@ -1,9 +1,10 @@
 import { Component, NativeEvent, fail, ok, tuiAttribute } from '@/utils/constants'
-import { Announcer } from '../announcer'
-import { ComponentBase } from '../component-base'
 import { debounce } from '@/utils/debounce'
 import { fetchClient } from '@/utils/fetch'
 import { queryCache } from '@/utils/query-cache'
+
+import { Announcer } from '../announcer'
+import { ComponentBase } from '../component-base'
 
 class TUIAjaxFetch extends ComponentBase {
 	static readonly componentName = Component.AjaxFetch.Name

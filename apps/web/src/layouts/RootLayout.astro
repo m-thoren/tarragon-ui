@@ -1,8 +1,8 @@
 ---
 import '@tarragon-ui/styles/dev'
-import { type Page, buildUrl, siteDescription, siteOrigin, siteTitle } from '@/scripts/constants'
 import Footer from '@/components/Footer.astro'
 import Header from '@/components/Header.astro'
+import { type Page, buildUrl, siteDescription, siteOrigin, siteTitle } from '@/scripts/constants'
 
 type Props = {
 	currentPage: Page | undefined
@@ -40,7 +40,9 @@ const ogImage = siteOrigin ? `${siteOrigin}${ogImagePath}` : ogImagePath
 		<meta name='twitter:image' content={ogImage} />
 	</head>
 	<body id='body' class='stack gap-0'>
-		<a href='#main' class='visually-hidden-focusable'>Skip to main content</a>
+		<a href='#main' class='visually-hidden-focusable'>
+			Skip to main content
+		</a>
 		<Header currentPage={currentPage} />
 		<slot />
 		<Footer />

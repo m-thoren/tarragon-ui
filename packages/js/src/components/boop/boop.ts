@@ -5,8 +5,9 @@ import {
 	ok,
 	tuiAttribute,
 } from '@/utils/constants'
-import { ComponentBase } from '../component-base'
 import { checkPrefersReducedMotion } from '@/utils/reducedMotion'
+
+import { ComponentBase } from '../component-base'
 
 class TUIBoop extends ComponentBase {
 	static readonly componentName = Component.Boop.Name

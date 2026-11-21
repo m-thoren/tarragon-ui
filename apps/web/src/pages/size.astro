@@ -23,7 +23,8 @@ const sizes = [
 
 <ComponentLayout name='Size'>
 	<p>
-		Use with <a href={buildUrl('/gap')}>gap</a> and <a href={buildUrl('/padding')}>padding</a> utilities.
+		Use with<a href={buildUrl('/gap')}>gap</a>and<a href={buildUrl('/padding')}>padding</a>
+		utilities.
 	</p>
 	<table>
 		<thead>
@@ -33,14 +34,12 @@ const sizes = [
 			</tr>
 		</thead>
 		<tbody>
-			{
-				sizes.map((size) => (
-					<tr>
-						<td>{size.name}</td>
-						<td>{size.value}</td>
-					</tr>
-				))
-			}
+			{sizes.map((size) => (
+				<tr>
+					<td>{size.name}</td>
+					<td>{size.value}</td>
+				</tr>
+			))}
 		</tbody>
 	</table>
 </ComponentLayout>

@@ -1,5 +1,6 @@
-import { buildUrl, testPageAccessibility } from './utils'
 import { expect, test } from '@playwright/test'
+
+import { buildUrl, testPageAccessibility } from './utils'
 
 test.describe('Validate form', () => {
 	test.beforeEach(async ({ page }) => {

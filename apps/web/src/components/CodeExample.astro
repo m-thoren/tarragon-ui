@@ -1,7 +1,8 @@
 ---
-import * as HTMLParser from 'prettier/parser-html'
 import { Code } from 'astro:components'
-import prettier from 'prettier'
+import { format } from 'oxfmt'
+
+import { oxfmtConfig } from '../../../../oxfmt.config.mts'
 
 type Props = {
 	onlyCode?: boolean
@@ -16,31 +17,31 @@ const withoutAttrsAndSvg = code
 	.replace(/\sdata-testid="[^"]*"/g, '')
 	.replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, '<Icon aria-hidden="true" />')
 
-const formatted = await prettier.format(withoutAttrsAndSvg, {
-	parser: 'html',
-	plugins: [HTMLParser],
-	htmlWhitespaceSensitivity: 'ignore',
-})
+const { code: formatted, errors } = await format('example.html', withoutAttrsAndSvg, oxfmtConfig)
+
+if (errors.length > 0) {
+	throw new Error(
+		`Failed to format code example: ${errors.map(({ message }) => message).join('\n')}`,
+	)
+}
 
 const uuid = crypto.randomUUID()
 ---
 
-{
-	onlyCode ? (
-		<Code code={formatted} lang='html' />
-	) : (
-		<>
-			<slot />
-			<label for={`code-example-${uuid}`}>
-				<input id={`code-example-${uuid}`} role='switch' type='checkbox' />
-				Show code
-			</label>
-			<tui-until-selected data-tui-target={`code-example-${uuid}`} class='hide-until-ready'>
-				<Code code={formatted} lang='html' />
-			</tui-until-selected>
-		</>
-	)
-}
+{onlyCode ? (
+	<Code code={formatted} lang='html' />
+) : (
+	<>
+		<slot />
+		<label for={`code-example-${uuid}`}>
+			<input id={`code-example-${uuid}`} role='switch' type='checkbox' />
+			Show code
+		</label>
+		<tui-until-selected data-tui-target={`code-example-${uuid}`} class='hide-until-ready'>
+			<Code code={formatted} lang='html' />
+		</tui-until-selected>
+	</>
+)}
 
 <style>
 	pre {

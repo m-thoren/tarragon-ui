@@ -1,5 +1,6 @@
 ---
 import { ChevronDownIcon, ChevronUpIcon } from '@lucide/astro'
+
 import { type Page, sections } from '@/scripts/constants'
 
 type Props = {
@@ -10,44 +11,38 @@ const { currentPage } = Astro.props
 ---
 
 <div class='accordion-group'>
-	{
-		sections.map((section) => (
-			<details open={section.pages.some((page) => page.href === currentPage?.href)}>
-				<summary>
-					{section.name}
-					<tui-boop>
-						<ChevronDownIcon
-							aria-hidden='true'
-							data-icon-when-closed
-							class='boop-bounce-down'
-						/>
-						<ChevronUpIcon
-							aria-hidden='true'
-							data-icon-when-open
-							class='boop-bounce-up'
-						/>
-					</tui-boop>
-				</summary>
-				<ul class='list-none padding-xs'>
-					{section.pages.map((page) => (
-						<li>
-							{page.href === currentPage?.href ? (
-								<a href={page.href} class='btn outline' aria-current='page'>
-									{page.name}
-								</a>
-							) : (
-								<a
-									href={page.href}
-									class='btn ghost'
-									style={`view-transition-name: component-${page.name.toLocaleLowerCase().replaceAll(' ', '-')};`}
-								>
-									{page.name}
-								</a>
-							)}
-						</li>
-					))}
-				</ul>
-			</details>
-		))
-	}
+	{sections.map((section) => (
+		<details open={section.pages.some((page) => page.href === currentPage?.href)}>
+			<summary>
+				{section.name}
+				<tui-boop>
+					<ChevronDownIcon
+						aria-hidden='true'
+						data-icon-when-closed
+						class='boop-bounce-down'
+					/>
+					<ChevronUpIcon aria-hidden='true' data-icon-when-open class='boop-bounce-up' />
+				</tui-boop>
+			</summary>
+			<ul class='list-none padding-xs'>
+				{section.pages.map((page) => (
+					<li>
+						{page.href === currentPage?.href ? (
+							<a href={page.href} class='btn outline' aria-current='page'>
+								{page.name}
+							</a>
+						) : (
+							<a
+								href={page.href}
+								class='btn ghost'
+								style={`view-transition-name: component-${page.name.toLocaleLowerCase().replaceAll(' ', '-')};`}
+							>
+								{page.name}
+							</a>
+						)}
+					</li>
+				))}
+			</ul>
+		</details>
+	))}
 </div>

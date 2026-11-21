@@ -7,8 +7,9 @@ import {
 	tuiAttribute,
 	tuiAttributeSelector,
 } from '@/utils/constants'
-import { ComponentBase } from '../component-base'
 import { hasUnchangedServerValidationValue } from '@/utils/server-validation'
+
+import { ComponentBase } from '../component-base'
 
 const groupValidationAttribute = 'validate-group'
 

@@ -1,5 +1,6 @@
 ---
 import { ChevronDownIcon } from '@lucide/astro'
+
 import CodeExample from '@/components/CodeExample.astro'
 import ComponentLayout from '@/layouts/ComponentLayout.astro'
 ---
@@ -12,9 +13,17 @@ import ComponentLayout from '@/layouts/ComponentLayout.astro'
 				<ChevronDownIcon aria-hidden='true' />
 			</button>
 			<ul popover id='dropdown'>
-				<li><button class='ghost'>Edit</button></li>
-				<li><a href='#dropdown' class='btn ghost'>Options</a></li>
-				<li><button class='danger'>Delete</button></li>
+				<li>
+					<button class='ghost'>Edit</button>
+				</li>
+				<li>
+					<a href='#dropdown' class='btn ghost'>
+						Options
+					</a>
+				</li>
+				<li>
+					<button class='danger'>Delete</button>
+				</li>
 			</ul>
 		</tui-dropdown>
 	</CodeExample>

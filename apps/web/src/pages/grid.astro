@@ -25,23 +25,34 @@ import ComponentLayout from '@/layouts/ComponentLayout.astro'
 
 	<h3>Standard 12-Column Layout</h3>
 	<p>
-		The <code>.grid</code> class establishes a 12-column track. You can control the width of individual
-		grid items using the following span utility classes. These classes are mobile-first, meaning they
-		apply to all screen sizes by default, and can be overridden at larger breakpoints.
+		The<code>.grid</code>class establishes a 12-column track. You can control the width of
+		individual grid items using the following span utility classes. These classes are
+		mobile-first, meaning they apply to all screen sizes by default, and can be overridden at
+		larger breakpoints.
 	</p>
 
-	<p><code>.cell-full</code> Makes an item span all 12 columns.</p>
-
-	<p><code>.cell-half</code> Makes an item span 6 columns (half width).</p>
-
-	<p><code>.cell-one-third</code> Makes an item span 4 columns (one-third width).</p>
-
-	<p><code>.cell-two-thirds</code> Makes an item span 8 columns (two-thirds width).</p>
-
-	<p><code>.cell-one-fourth</code> Makes an item span 3 columns (one-fourth width).</p>
+	<p>
+		<code>.cell-full</code>Makes an item span all 12 columns.
+	</p>
 
 	<p>
-		<code>.cell-three-fourths</code> Makes an item span 9 columns (three-fourths width).
+		<code>.cell-half</code>Makes an item span 6 columns (half width).
+	</p>
+
+	<p>
+		<code>.cell-one-third</code>Makes an item span 4 columns (one-third width).
+	</p>
+
+	<p>
+		<code>.cell-two-thirds</code>Makes an item span 8 columns (two-thirds width).
+	</p>
+
+	<p>
+		<code>.cell-one-fourth</code>Makes an item span 3 columns (one-fourth width).
+	</p>
+
+	<p>
+		<code>.cell-three-fourths</code>Makes an item span 9 columns (three-fourths width).
 	</p>
 
 	<CodeExample>
@@ -70,9 +81,9 @@ import ComponentLayout from '@/layouts/ComponentLayout.astro'
 	</p>
 
 	<p>
-		<code>.grid-auto</code> Creates an auto-fitting grid. Items will automatically adjust their width
-		and wrap based on the <code>--size-width</code> variable, ensuring a responsive layout without
-		needing explicit column spans.
+		<code>.grid-auto</code>Creates an auto-fitting grid. Items will automatically adjust their
+		width and wrap based on the<code>--size-width</code>variable, ensuring a responsive layout
+		without needing explicit column spans.
 	</p>
 
 	<CodeExample>
@@ -97,7 +108,7 @@ import ComponentLayout from '@/layouts/ComponentLayout.astro'
 
 	<h4>Single column</h4>
 	<p>
-		<code>.grid-cols-1</code> Forces the grid to display items in a single column.
+		<code>.grid-cols-1</code>Forces the grid to display items in a single column.
 	</p>
 
 	<CodeExample>
@@ -110,7 +121,9 @@ import ComponentLayout from '@/layouts/ComponentLayout.astro'
 	</CodeExample>
 
 	<h4>Two columns</h4>
-	<p><code>.grid-cols-2</code> Forces the grid to display items in two columns.</p>
+	<p>
+		<code>.grid-cols-2</code>Forces the grid to display items in two columns.
+	</p>
 	<CodeExample>
 		<div class='grid-tablet grid-cols-2'>
 			<div class='example-box'>1</div>
@@ -122,7 +135,7 @@ import ComponentLayout from '@/layouts/ComponentLayout.astro'
 
 	<h4>Three columns</h4>
 	<p>
-		<code>.grid-cols-3</code> Forces the grid to display items in three columns.
+		<code>.grid-cols-3</code>Forces the grid to display items in three columns.
 	</p>
 	<CodeExample>
 		<div class='grid-tablet grid-cols-3'>
@@ -134,7 +147,9 @@ import ComponentLayout from '@/layouts/ComponentLayout.astro'
 	</CodeExample>
 
 	<h4>Four columns</h4>
-	<p><code>.grid-cols-4</code> Forces the grid to display items in four columns.</p>
+	<p>
+		<code>.grid-cols-4</code>Forces the grid to display items in four columns.
+	</p>
 	<CodeExample>
 		<div class='grid-tablet grid-cols-4'>
 			<div class='example-box'>1</div>
@@ -149,10 +164,18 @@ import ComponentLayout from '@/layouts/ComponentLayout.astro'
 		These breakpoints allow you to change grid behavior and column spans based on screen size.
 	</p>
 
-	<p><code>.grid-tablet-</code> Use grid on tablets and larger</p>
-	<p><code>.grid-desktop-</code> Use grid on desktop and larger</p>
-	<p><code>.cell-tablet-</code> Use width on tablets and larger</p>
-	<p><code>.cell-desktop-</code> Use width on desktop and larger</p>
+	<p>
+		<code>.grid-tablet-</code>Use grid on tablets and larger
+	</p>
+	<p>
+		<code>.grid-desktop-</code>Use grid on desktop and larger
+	</p>
+	<p>
+		<code>.cell-tablet-</code>Use width on tablets and larger
+	</p>
+	<p>
+		<code>.cell-desktop-</code>Use width on desktop and larger
+	</p>
 
 	<h3>Example Usage</h3>
 	<p>Here are a few common scenarios and how to implement them with this grid system:</p>

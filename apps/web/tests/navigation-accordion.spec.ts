@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+
 import { buildUrl } from './utils'
 
 test.describe('Navigation Accordion', () => {

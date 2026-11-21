@@ -6,6 +6,7 @@ import {
 	ok,
 	tuiAttribute,
 } from '@/utils/constants'
+
 import { ComponentBase } from '../component-base'
 
 const SELECTOR_POPOVER = '[popover]'

@@ -1,5 +1,6 @@
+import { expect, test } from '@playwright/test'
+
 import { buildUrl, testPageAccessibility } from './utils'
-import test, { expect } from '@playwright/test'
 
 test.describe('Exclusive Checkbox', () => {
 	test.beforeEach(async ({ page }) => {
