@@ -40,13 +40,6 @@
 				background-color 200ms,
 				border-color 200ms,
 				color 200ms;
-
-			&:focus-visible,
-			&:hover {
-				border-color: var(--_file-input--border-color-hover);
-				color: var(--_file-input--color-hover);
-				background-color: var(--_file-input--background-color-hover);
-			}
 		}
 
 		&:focus-visible,

@@ -59,4 +59,97 @@
 			border-color: var(--color-danger-hover);
 		}
 	}
+
+	@supports (appearance: base-select) {
+		select {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+
+			padding: var(--size-2xs) var(--size-md);
+
+			appearance: base-select;
+			background-image: none;
+
+			&::picker(select) {
+				scrollbar-width: none;
+
+				overflow: auto;
+
+				interpolate-size: allow-keywords;
+				width: anchor-size(width);
+				min-width: var(--size-6xl);
+				max-width: 100vw;
+				min-height: var(--minimum-clickable-size);
+				max-height: 100vh;
+				margin-block: var(--size-2xs);
+				padding: var(--size-2xs);
+				border: var(--size-border-width) solid var(--color-border-overlay);
+				border-radius: var(--radius-default);
+
+				color: var(--color-on-background-raised);
+
+				appearance: base-select;
+				background-color: var(--color-background-raised);
+				box-shadow: var(--shadow-elevation-high);
+
+				transition:
+					display 250ms allow-discrete,
+					overlay 250ms allow-discrete,
+					opacity 250ms ease-in-out,
+					height 300ms ease-in-out;
+
+				@starting-style {
+					height: 0;
+					opacity: 0;
+				}
+			}
+
+			&::picker(select)::-webkit-scrollbar {
+				display: none;
+			}
+
+			&::picker-icon {
+				transition: transform 200ms ease-in-out;
+			}
+
+			&:open::picker-icon {
+				transform: rotate(180deg);
+			}
+
+			&:not(:open)::picker(select) {
+				height: 0;
+				opacity: 0;
+			}
+
+			option {
+				min-width: var(--minimum-clickable-size);
+				min-height: var(--minimum-clickable-size);
+				padding: var(--size-2xs) var(--size-xs);
+				border-radius: var(--radius-default);
+
+				&:not(:first-child) {
+					margin-block-start: var(--size-2xs);
+				}
+
+				&:focus-visible {
+					outline: var(--outline-default);
+					outline-offset: var(--outline-offset);
+				}
+
+				&:hover,
+				&:focus-visible {
+					background-color: var(--color-hover);
+				}
+
+				&:checked {
+					background-color: var(--color-background-interactive);
+				}
+
+				&:first-of-type {
+					background-color: transparent;
+				}
+			}
+		}
+	}
 }

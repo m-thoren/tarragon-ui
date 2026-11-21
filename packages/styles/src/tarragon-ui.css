@@ -59,7 +59,6 @@
 @import url('./components/steps/steps.css');
 @import url('./components/switch/switch.css');
 @import url('./components/table/table.css');
-@import url('./components/tabs/tabs.css');
 @import url('./components/text/text.css');
 @import url('./components/textarea/textarea.css');
 @import url('./components/wc-ajax-get/wc-ajax-get.css');
@@ -67,6 +66,7 @@
 @import url('./components/wc-boop/wc-boop.css');
 @import url('./components/wc-dropdown/wc-dropdown.css');
 @import url('./components/wc-popover/wc-popover.css');
+@import url('./components/wc-tabs/wc-tabs.css');
 
 /* @import url('./components/tooltip/tooltip.css'); */
 
