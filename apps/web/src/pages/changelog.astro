@@ -1,7 +1,34 @@
 ---
+import { getCollection, render } from 'astro:content'
+
 import ComponentLayout from '@/layouts/ComponentLayout.astro'
+
+const changelogEntries = await getCollection('changelog')
+const entries = await Promise.all(
+	changelogEntries
+		.toSorted((a, b) => b.data.date.getTime() - a.data.date.getTime())
+		.map(async (entry) => {
+			const { Content } = await render(entry)
+
+			return { ...entry.data, id: entry.id, Content }
+		}),
+)
 ---
 
 <ComponentLayout name='Changelog'>
-	<p>No changelog is available yet</p>
+	{entries.length === 0 ? (
+		<p>No changelog entries yet.</p>
+	) : (
+		entries.map(({ title, date, id, Content }) => (
+			<>
+				<h2 id={`changelog-${id}`}>{title}</h2>
+				<p class='text-muted text-xs'>
+					<time datetime={date.toISOString().slice(0, 10)}>
+						{date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}
+					</time>
+				</p>
+				<Content />
+			</>
+		))
+	)}
 </ComponentLayout>

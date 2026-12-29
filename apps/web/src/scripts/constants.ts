@@ -52,7 +52,7 @@ export const sections: Array<Sections> = [
 				name: 'Changelog',
 				href: buildUrl('/changelog'),
 				description:
-					'Because the project is still in development, breaking changes may occur often.',
+					'View changes for each version of TarragonUI. This includes new features, bug fixes, and other improvements.',
 			},
 		],
 	},

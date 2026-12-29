@@ -44,3 +44,19 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## Publishing changelog entries
+
+Add a Markdown file to `src/content/changelog/` with a title and date in its frontmatter. The
+web app validates the metadata and displays entries on `/changelog`, newest first. Write the
+entry body in Markdown; for example:
+
+```md
+---
+title: Improved component accessibility
+date: '2026-12-29'
+---
+
+- Added clearer focus indicators.
+- Improved screen reader announcements.
+```
