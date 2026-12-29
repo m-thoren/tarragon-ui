@@ -12,16 +12,16 @@ import ComponentLayout from '@/layouts/ComponentLayout.astro'
 				Open dropdown
 				<ChevronDownIcon aria-hidden='true' />
 			</button>
-			<ul popover id='dropdown'>
-				<li>
+			<ul popover id='dropdown' class='animate-stagger-children'>
+				<li class='animate-fade-in'>
 					<button class='ghost'>Edit</button>
 				</li>
-				<li>
+				<li class='animate-fade-in'>
 					<a href='#dropdown' class='btn ghost'>
 						Options
 					</a>
 				</li>
-				<li>
+				<li class='animate-fade-in'>
 					<button class='danger'>Delete</button>
 				</li>
 			</ul>

@@ -6,49 +6,71 @@ import ComponentLayout from '@/layouts/ComponentLayout.astro'
 ---
 
 <ComponentLayout name='Animations'>
+	<h2>Staggered slide up</h2>
+	<CodeExample>
+		<ul class='animate-stagger-children list-unstyled stack'>
+			<li class='animate-slide-up'>
+				<div class='example-box'></div>
+			</li>
+			<li class='animate-slide-up'>
+				<div class='example-box'></div>
+			</li>
+			<li class='animate-slide-up'>
+				<div class='example-box'></div>
+			</li>
+		</ul>
+	</CodeExample>
+
 	<h2>Fade in</h2>
 	<CodeExample>
-		<div class='fade-in example-box'></div>
+		<div class='animate-fade-in example-box'></div>
+	</CodeExample>
+
+	<h2>Slide up</h2>
+	<CodeExample>
+		<div class='animate-slide-up example-box'></div>
 	</CodeExample>
 
 	<h2>Spin</h2>
 	<CodeExample>
-		<div class='spin example-box'></div>
+		<div class='animate-spin example-box'></div>
 	</CodeExample>
 
 	<h2>Fade in on scroll</h2>
 	<div class='alert warning'>
 		<TriangleAlertIcon aria-hidden='true' />
-		<h3 class='alert-title'>Scroll animations are not supported in all browsers</h3>
-		<p class='alert-description'>Firefox does not support it yet</p>
+		<h3 class='alert-title'>Scroll animations use view timelines</h3>
+		<p class='alert-description'>
+			In browsers without support, the effect plays on load instead.
+		</p>
 	</div>
 	<CodeExample>
-		<div class='fade-in-on-scroll example-box'></div>
+		<div class='animate-fade-in animate-on-scroll example-box'></div>
 	</CodeExample>
 
 	<h2>Slide up on scroll</h2>
 	<CodeExample>
-		<div class='slide-up-on-scroll example-box'></div>
+		<div class='animate-slide-up animate-on-scroll example-box'></div>
 	</CodeExample>
 
 	<h2>Slide in from left on scroll</h2>
 	<CodeExample>
-		<div class='slide-in-from-left-on-scroll example-box'></div>
+		<div class='animate-slide-in-from-left animate-on-scroll example-box'></div>
 	</CodeExample>
 
 	<h2>Slide in from right on scroll</h2>
 	<CodeExample>
-		<div class='slide-in-from-right-on-scroll example-box'></div>
+		<div class='animate-slide-in-from-right animate-on-scroll example-box'></div>
 	</CodeExample>
 
 	<h2>Blur in on scroll</h2>
 	<CodeExample>
-		<div class='blur-in-on-scroll example-box'></div>
+		<div class='animate-blur-in animate-on-scroll example-box'></div>
 	</CodeExample>
 
 	<h2>Flip in on scroll</h2>
 	<CodeExample>
-		<div class='flip-in-on-scroll example-box'></div>
+		<div class='animate-flip-in animate-on-scroll example-box'></div>
 	</CodeExample>
 </ComponentLayout>
 

@@ -13,7 +13,7 @@ export const oxfmtConfig = defineConfig({
 	bracketSameLine: false,
 	singleAttributePerLine: false,
 	jsxSingleQuote: true,
-	htmlWhitespaceSensitivity: 'ignore',
+	htmlWhitespaceSensitivity: 'strict',
 	sortPackageJson: false,
 	astro: {},
 	sortImports: {

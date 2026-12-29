@@ -1,13 +1,14 @@
 @layer tarragon-ui.utilities {
+	:root {
+		--_animation--duration: 300ms;
+		--_animation--distance: 40px;
+		--_animation--stagger-start: 150ms;
+		--_animation--stagger-step: 80ms;
+	}
+
 	@keyframes spin {
 		to {
 			transform: rotate(360deg);
-		}
-	}
-
-	.spin {
-		@media (prefers-reduced-motion: no-preference) {
-			animation: spin 1s linear infinite;
 		}
 	}
 
@@ -31,29 +32,9 @@
 		}
 	}
 
-	.fade-in {
-		animation: fade-in 300ms ease both;
-	}
-
-	@keyframes scroll-fade-in {
+	@keyframes slide-up {
 		from {
-			opacity: 0;
-		}
-
-		to {
-			opacity: 1;
-		}
-	}
-
-	.fade-in-on-scroll {
-		animation: scroll-fade-in linear;
-		animation-timeline: view();
-		animation-range: entry;
-	}
-
-	@keyframes scroll-slide-up {
-		from {
-			transform: translateY(40px);
+			transform: translateY(var(--_animation--distance));
 			opacity: 0;
 		}
 
@@ -63,69 +44,31 @@
 		}
 	}
 
-	.slide-up-on-scroll {
-		animation: scroll-fade-in linear;
-		animation-timeline: view();
-		animation-range: entry;
-
-		@media (prefers-reduced-motion: no-preference) {
-			animation: scroll-slide-up;
-			animation-timeline: view();
-			animation-range: entry;
-		}
-	}
-
-	@keyframes scroll-slide-in-from-left {
-		0% {
+	@keyframes slide-in-from-left {
+		from {
 			transform: translateX(-100%);
 			opacity: 0;
 		}
 
-		100% {
+		to {
 			transform: translateX(0%);
 			opacity: 1;
 		}
 	}
 
-	.slide-in-from-left-on-scroll {
-		animation: scroll-fade-in linear;
-		animation-timeline: view();
-		animation-range: entry;
-
-		@media (prefers-reduced-motion: no-preference) {
-			animation: scroll-slide-in-from-left backwards;
-			animation-timeline: view();
-			animation-range-start: cover 0%;
-			animation-range-end: cover 25%;
-		}
-	}
-
-	@keyframes scroll-slide-in-from-right {
-		0% {
+	@keyframes slide-in-from-right {
+		from {
 			transform: translateX(100%);
 			opacity: 0;
 		}
 
-		100% {
+		to {
 			transform: translateX(0%);
 			opacity: 1;
 		}
 	}
 
-	.slide-in-from-right-on-scroll {
-		animation: scroll-fade-in linear;
-		animation-timeline: view();
-		animation-range: entry;
-
-		@media (prefers-reduced-motion: no-preference) {
-			animation: scroll-slide-in-from-right backwards;
-			animation-timeline: view();
-			animation-range-start: cover 0%;
-			animation-range-end: cover 25%;
-		}
-	}
-
-	@keyframes scroll-blur-in {
+	@keyframes blur-in {
 		from {
 			opacity: 0;
 			filter: blur(5px);
@@ -137,13 +80,7 @@
 		}
 	}
 
-	.blur-in-on-scroll {
-		animation: scroll-blur-in linear;
-		animation-timeline: view();
-		animation-range: entry;
-	}
-
-	@keyframes scroll-flip-in {
+	@keyframes flip-in {
 		from {
 			transform: perspective(800px) rotateX(60deg);
 			opacity: 0;
@@ -155,16 +92,101 @@
 		}
 	}
 
-	.flip-in-on-scroll {
-		animation: scroll-fade-in linear;
-		animation-timeline: view();
-		animation-range: entry;
+	@media (prefers-reduced-motion: no-preference) {
+		.animate-spin {
+			animation: spin 1s linear infinite;
+		}
 
-		@media (prefers-reduced-motion: no-preference) {
-			animation: scroll-flip-in both;
-			animation-timeline: view();
-			animation-range-start: cover 10%;
-			animation-range-end: cover 50%;
+		.animate-fade-in {
+			animation: fade-in var(--_animation--duration) ease both;
+		}
+
+		.animate-slide-up {
+			animation: slide-up var(--_animation--duration) ease-out both;
+		}
+
+		.animate-slide-in-from-left {
+			animation: slide-in-from-left var(--_animation--duration) ease-out both;
+		}
+
+		.animate-slide-in-from-right {
+			animation: slide-in-from-right var(--_animation--duration) ease-out both;
+		}
+
+		.animate-blur-in {
+			animation: blur-in var(--_animation--duration) ease-out both;
+		}
+
+		.animate-flip-in {
+			animation: flip-in var(--_animation--duration) ease-out both;
+		}
+
+		.animate-stagger-children > .animate-fade-in {
+			animation-timing-function: ease-out;
+		}
+
+		.animate-stagger-children
+			> :is(
+				.animate-fade-in,
+				.animate-slide-up,
+				.animate-slide-in-from-left,
+				.animate-slide-in-from-right,
+				.animate-blur-in,
+				.animate-flip-in
+			) {
+			animation-delay: calc(
+				var(--_animation--stagger-start) + (sibling-index() - 1) *
+					var(--_animation--stagger-step)
+			);
+		}
+
+		@supports ((animation-timeline: view()) and (animation-range: entry)) {
+			.animate-on-scroll:is(
+				.animate-fade-in,
+				.animate-slide-up,
+				.animate-slide-in-from-left,
+				.animate-slide-in-from-right,
+				.animate-blur-in,
+				.animate-flip-in
+			) {
+				animation-duration: auto;
+				animation-timing-function: ease;
+				animation-fill-mode: none;
+				animation-timeline: view();
+				animation-range: entry;
+			}
+
+			.animate-on-scroll {
+				&.animate-fade-in,
+				&.animate-blur-in {
+					animation-timing-function: linear;
+				}
+
+				&.animate-slide-in-from-left,
+				&.animate-slide-in-from-right {
+					animation-fill-mode: backwards;
+					animation-range-start: cover 0%;
+					animation-range-end: cover 25%;
+				}
+
+				&.animate-flip-in {
+					animation-fill-mode: both;
+					animation-range-start: cover 0%;
+					animation-range-end: cover 40%;
+				}
+			}
+
+			.animate-stagger-children
+				> :is(
+					.animate-fade-in,
+					.animate-slide-up,
+					.animate-slide-in-from-left,
+					.animate-slide-in-from-right,
+					.animate-blur-in,
+					.animate-flip-in
+				).animate-on-scroll {
+				animation-delay: 0s;
+			}
 		}
 	}
 }
